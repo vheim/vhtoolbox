@@ -87,7 +87,7 @@
 #'   about 1.85 km). Default \code{1}. Please also see documentation of 
 #'   \code{marmap::getNOAA.bathy()}.
 #' @param bathy_cols Character vector. Provide two colours from deep to shallow. 
-#'   Default \code{c("#090B6A", "#AFDCF4")}.
+#'   Default \code{c("#08306B", "#F7FBFF")}.
 #' @param bathy_legend Logical. Default \code{FALSE}. If \code{TRUE}: legend colour 
 #'   bar for depth is added. 
 #' @param bathy_legend_title Character. Title of the depth legend. Default
@@ -456,7 +456,7 @@ plot_track_map <- function(data,
                            map_crs = NULL,
                            add_bathy = TRUE, 
                            bathy_res = 1,
-                           bathy_cols = c("#090B6A", "#AFDCF4"),
+                           bathy_cols = c("#08306B", "#F7FBFF"),
                            bathy_legend = FALSE, 
                            bathy_legend_title = "Depth [m]",
                            add_topo = FALSE, 
