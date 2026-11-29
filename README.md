@@ -44,7 +44,7 @@ flowchart LR
     T1["Data wrangling"]
     T2["Statistics"]
     T3["General spatial calculations"]
-    T4["Movement 6 Telemetry 1:<br/><i>Miscellaneous</i>"]
+    T4["Movement & Telemetry 1:<br/><i>Miscellaneous</i>"]
     T5["Movement & telemetry 2:<br/><i>Argos derived satellite tracking data</i>"]
     T6["Visualisation"]
   end
@@ -55,6 +55,8 @@ flowchart LR
     F4["summarise_tracks()"]
     F5["make_unique()<br/>check_duplicated_ts()<br/>sdafilter_plus()<br/>sdafilter_ends()<br/>import_sda_data()"]
     F6["add_horiz_bar_labels()"]
+    F7["my_color_range()"]
+    F8["plot_track_map()"]
   end
   subgraph L4["`**Examples**`"]
     E1["coming soon<br/><i>example1(), example2()</i>"]
@@ -63,6 +65,7 @@ flowchart LR
     E4["coming soon"]
     E5["coming soon"]
     E6["Butterfly plot<br/><i>add_horiz_bar_labels()</i>"]
+    E7["Movement track maps<br/><i>my_color_range(), plot_track_map()</i><br/>coming soon"]
     G6["Example plots<br/><i>gallery/</i>"]
   end
 
@@ -73,12 +76,16 @@ flowchart LR
   T4 --> F4 --> E4
   T5 --> F5 --> E5
   T6 --> F6 --> E6
+  T6 --> F7 & F8
+  F7 & F8 --> E7
   T6 ---> G6
+  F3 -.-> F8
 
   %% One example box per topic: replace "coming soon" with the example name(s),
   %% each followed by the functions it uses in italics, e.g.
   %%   E4["Rexample_sdafilter_plus.R<br/><i>sdafilter_plus(), sdafilter_ends()</i>"]
   %% ---> (three dashes) skips one column: Visualisation -> gallery box in the Examples column
+  %% F7 & F8 --> E7: two functions merge into one example box
 
   classDef repo     fill:#E0E0E0,stroke:#616161,color:#000;
   classDef topic    fill:#D9EAD3,stroke:#38761D,color:#000;
@@ -88,9 +95,9 @@ flowchart LR
   classDef level    fill:none,stroke:#BDBDBD,stroke-dasharray:4 4,color:#BDBDBD;
   class R repo;
   class T1,T2,T3,T4,T5,T6 topic;
-  class F1,F2,F3,F4,F5,F6 func;
-  class E1,E2,E3,E4,E5,E6 example;
-  class G5 gallery;
+  class F1,F2,F3,F4,F5,F6,F7,F8 func;
+  class E1,E2,E3,E4,E5,E6,E7 example;
+  class G6 gallery;
   class L1,L2,L3,L4 level;
   linkStyle default stroke:#BDBDBD,stroke-width:2.0px;
 ```
@@ -190,9 +197,22 @@ times; no NA in coordinates or times.
 
 ### Visualisation
 
+#### Functions
+
 | Function | Description | Status |
 |----------|-------------|--------|
 | `add_horiz_bar_labels()` | Add value labels in boxes next to bars on horizontal barplots | documented |
+| `my_color_range()` | Custom colour range from a start to an end colour, optionally through one or two middle colours, e.g. one colour per individual | documented |
+| `plot_track_map()` | Map of movement tracks (paths and locations) with optional bathymetry, topography, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
+
+`plot_track_map()` needs `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), and `my_color_range()` when `col_range` is a set of 2 to 4 colours.
+
+#### Examples
+
+| Example | Shows | Uses |
+|---------|-------|------|
+| Butterfly plot | Value labels on a horizontal (butterfly) barplot | `add_horiz_bar_labels()` |
+| *Movement track maps (coming soon)* | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()` |
 
 Example plots: [gallery](gallery/).
 
@@ -223,7 +243,20 @@ add a row to the topic table above and a box to the
 | Package | Version |
 |---------|---------|
 | [argosfilter](https://CRAN.R-project.org/package=argosfilter) | 0.70 |
-| [geosphere](https://CRAN.R-project.org/package=geosphere) | 1.6-8 | 
+| [geosphere](https://CRAN.R-project.org/package=geosphere) | 1.6-8 |
+| [ggplot2](https://CRAN.R-project.org/package=ggplot2) | 4.0.3 |
+| [sf](https://CRAN.R-project.org/package=sf) | 1.1.1 |
+| [viridisLite](https://CRAN.R-project.org/package=viridisLite) | 0.4.3 |
+| [marmap](https://CRAN.R-project.org/package=marmap) (optional, bathymetry) | 1.0.12 |
+| [rnaturalearth](https://CRAN.R-project.org/package=rnaturalearth) (optional, land) | 1.2.0 |
+| [ggspatial](https://CRAN.R-project.org/package=ggspatial) (optional, scale bar, north arrow) | 1.1.10 |
+| [ggnewscale](https://CRAN.R-project.org/package=ggnewscale) (optional) | 0.5.0 |
+| [terra](https://CRAN.R-project.org/package=terra) (optional, projected rasters) | 1.9.34 |
+| [raster](https://CRAN.R-project.org/package=raster) (optional) | 3.6.32 |
+| [elevatr](https://CRAN.R-project.org/package=elevatr) (optional, fine topography) | 0.99.1 |
+| [rnaturalearthhires](https://github.com/ropensci/rnaturalearthhires) (optional, offline land) | 1.0.0.9000 |
+| [dplyr](https://CRAN.R-project.org/package=dplyr) | 1.2.1 |
+| [purrr](https://CRAN.R-project.org/package=purrr) | 1.2.2 |
 
 ## Licence
 
@@ -241,6 +274,10 @@ publications, reports, teaching material), please give credit by citing it:
 
 Where functions build on published methods (e.g. `sdafilter_plus()` on Freitas et al. 2008),
 please also cite the original publications listed under [References](#references).
+
+Maps made with `plot_track_map()` use external data (NOAA ETOPO 2022, Marine Regions EEZ
+boundaries, Natural Earth, optionally AWS Terrain Tiles). With `cite = TRUE` (default) the
+function prints the citations of the data used in each map; please cite them too.
 
 ## Third-party code
 
