@@ -79,7 +79,6 @@ flowchart LR
   T6 --> F7 & F8
   F7 & F8 --> E7
   T6 ---> G6
-  F3 -.-> F8
 
   %% One example box per topic: replace "coming soon" with the example name(s),
   %% each followed by the functions it uses in italics, e.g.
