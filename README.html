@@ -394,17 +394,19 @@ flowchart LR
     T1[&quot;Data wrangling&quot;]
     T2[&quot;Statistics&quot;]
     T3[&quot;General spatial calculations&quot;]
-    T4[&quot;Movement 6 Telemetry 1:&lt;br/&gt;&lt;i&gt;Miscellaneous&lt;/i&gt;&quot;]
+    T4[&quot;Movement &amp; Telemetry 1:&lt;br/&gt;&lt;i&gt;Miscellaneous&lt;/i&gt;&quot;]
     T5[&quot;Movement &amp; telemetry 2:&lt;br/&gt;&lt;i&gt;Argos derived satellite tracking data&lt;/i&gt;&quot;]
     T6[&quot;Visualisation&quot;]
   end
   subgraph L3[&quot;`**Functions**`&quot;]
     F1[&quot;convert_tz()&quot;]
     F2[&quot;coming soon&quot;]
-    F3[&quot;get_buffered_bbox()&quot;]
+    F3[&quot;get_buffered_bbox()&lt;br/&gt;get_gshhg_land()&quot;]
     F4[&quot;summarise_tracks()&quot;]
     F5[&quot;make_unique()&lt;br/&gt;check_duplicated_ts()&lt;br/&gt;sdafilter_plus()&lt;br/&gt;sdafilter_ends()&lt;br/&gt;import_sda_data()&quot;]
     F6[&quot;add_horiz_bar_labels()&quot;]
+    F7[&quot;my_color_range()&quot;]
+    F8[&quot;plot_track_map()&quot;]
   end
   subgraph L4[&quot;`**Examples**`&quot;]
     E1[&quot;coming soon&lt;br/&gt;&lt;i&gt;example1(), example2()&lt;/i&gt;&quot;]
@@ -413,22 +415,26 @@ flowchart LR
     E4[&quot;coming soon&quot;]
     E5[&quot;coming soon&quot;]
     E6[&quot;Butterfly plot&lt;br/&gt;&lt;i&gt;add_horiz_bar_labels()&lt;/i&gt;&quot;]
+    E7[&quot;Movement track maps&lt;br/&gt;&lt;i&gt;my_color_range(), plot_track_map()&lt;/i&gt;&lt;br/&gt;coming soon&quot;]
     G6[&quot;Example plots&lt;br/&gt;&lt;i&gt;gallery/&lt;/i&gt;&quot;]
   end
 
-  R --&gt; T1 &amp; T2 &amp; T3 &amp; T4 &amp; T5
+  R --&gt; T1 &amp; T2 &amp; T3 &amp; T4 &amp; T5 &amp; T6
   T1 --&gt; F1 --&gt; E1
   T2 --&gt; F2 --&gt; E2
   T3 --&gt; F3 --&gt; E3
   T4 --&gt; F4 --&gt; E4
   T5 --&gt; F5 --&gt; E5
   T6 --&gt; F6 --&gt; E6
+  T6 --&gt; F7 &amp; F8
+  F7 &amp; F8 --&gt; E7
   T6 ---&gt; G6
 
   %% One example box per topic: replace &quot;coming soon&quot; with the example name(s),
   %% each followed by the functions it uses in italics, e.g.
   %%   E4[&quot;Rexample_sdafilter_plus.R&lt;br/&gt;&lt;i&gt;sdafilter_plus(), sdafilter_ends()&lt;/i&gt;&quot;]
   %% ---&gt; (three dashes) skips one column: Visualisation -&gt; gallery box in the Examples column
+  %% F7 &amp; F8 --&gt; E7: two functions merge into one example box
 
   classDef repo     fill:#E0E0E0,stroke:#616161,color:#000;
   classDef topic    fill:#D9EAD3,stroke:#38761D,color:#000;
@@ -437,10 +443,10 @@ flowchart LR
   classDef gallery  fill:#F3E5F5,stroke:#7B1FA2,color:#000;
   classDef level    fill:none,stroke:#BDBDBD,stroke-dasharray:4 4,color:#BDBDBD;
   class R repo;
-  class T1,T2,T3,T4,T5 topic;
-  class F1,F2,F3,F4,F5 func;
-  class E1,E2,E3,E4,E5 example;
-  class G5 gallery;
+  class T1,T2,T3,T4,T5,T6 topic;
+  class F1,F2,F3,F4,F5,F6,F7,F8 func;
+  class E1,E2,E3,E4,E5,E6,E7 example;
+  class G6 gallery;
   class L1,L2,L3,L4 level;
   linkStyle default stroke:#BDBDBD,stroke-width:2.0px;</code></pre>
 <p>Grey = repository · green = topics · blue = functions · gold =
@@ -514,6 +520,12 @@ equipment set to UTC</td>
 <td><code>get_buffered_bbox()</code></td>
 <td>Find the bounding box (bbox) around your location data, with an
 optional buffer</td>
+<td>documented</td>
+</tr>
+<tr class="even">
+<td><code>get_gshhg_land()</code></td>
+<td>Get high-resolution land polygons (coastline) from GSHHG for a
+requested map extent (given as a bbox or as positions)</td>
 <td>documented</td>
 </tr>
 </tbody>
@@ -663,6 +675,8 @@ individual; POSIXct times; no NA in coordinates or times.
 </div>
 <div id="visualisation" class="section level3">
 <h3>Visualisation</h3>
+<div id="functions-4" class="section level4">
+<h4>Functions</h4>
 <table>
 <colgroup>
 <col width="32%" />
@@ -682,9 +696,58 @@ individual; POSIXct times; no NA in coordinates or times.
 <td>Add value labels in boxes next to bars on horizontal barplots</td>
 <td>documented</td>
 </tr>
+<tr class="even">
+<td><code>my_color_range()</code></td>
+<td>Custom colour range from a start to an end colour, optionally
+through one or two middle colours, e.g. one colour per individual</td>
+<td>documented</td>
+</tr>
+<tr class="odd">
+<td><code>plot_track_map()</code></td>
+<td>Map of movement tracks (paths and locations) with optional
+bathymetry, topography, landmass, EEZ boundaries, scale bar, and north
+arrow; downloads the map layers and lists their citations</td>
+<td>documented</td>
+</tr>
+</tbody>
+</table>
+<p><code>plot_track_map()</code> needs <code>get_buffered_bbox()</code>
+(see <a href="#general-spatial-calculations">General spatial
+calculations</a>), <code>my_color_range()</code> when
+<code>col_range</code> is a set of 2 to 4 colours, and
+<code>get_gshhg_land()</code> when
+<code>land_source = &quot;gshhg&quot;</code>.</p>
+</div>
+<div id="examples-1" class="section level4">
+<h4>Examples</h4>
+<table>
+<colgroup>
+<col width="40%" />
+<col width="31%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Shows</th>
+<th>Uses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Butterfly plot</td>
+<td>Value labels on a horizontal (butterfly) barplot</td>
+<td><code>add_horiz_bar_labels()</code></td>
+</tr>
+<tr class="even">
+<td><em>Movement track maps (coming soon)</em></td>
+<td>Track maps with bathymetry, landmasses, and EEZ boundaries</td>
+<td><code>my_color_range()</code>, <code>plot_track_map()</code></td>
+</tr>
 </tbody>
 </table>
 <p>Example plots: <a href="gallery/">gallery</a>.</p>
+</div>
 </div>
 </div>
 <div id="conventions" class="section level2">
@@ -744,6 +807,10 @@ name to the authors list below.</p>
 <div id="dependencies" class="section level2">
 <h2>Dependencies</h2>
 <table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th>Package</th>
@@ -758,6 +825,66 @@ name to the authors list below.</p>
 <tr class="even">
 <td><a href="https://CRAN.R-project.org/package=geosphere">geosphere</a></td>
 <td>1.6-8</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a></td>
+<td>4.0.3</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=sf">sf</a></td>
+<td>1.1.1</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=viridisLite">viridisLite</a></td>
+<td>0.4.3</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=marmap">marmap</a>
+(optional, bathymetry)</td>
+<td>1.0.12</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=rnaturalearth">rnaturalearth</a>
+(optional, land)</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=ggspatial">ggspatial</a>
+(optional, scale bar, north arrow)</td>
+<td>1.1.10</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=ggnewscale">ggnewscale</a>
+(optional)</td>
+<td>0.5.0</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=terra">terra</a>
+(optional, projected rasters)</td>
+<td>1.9.34</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=raster">raster</a>
+(optional)</td>
+<td>3.6.32</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=elevatr">elevatr</a>
+(optional, fine topography)</td>
+<td>0.99.1</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/ropensci/rnaturalearthhires">rnaturalearthhires</a>
+(optional, offline land)</td>
+<td>1.0.0.9000</td>
+</tr>
+<tr class="even">
+<td><a href="https://CRAN.R-project.org/package=dplyr">dplyr</a></td>
+<td>1.2.1</td>
+</tr>
+<tr class="odd">
+<td><a href="https://CRAN.R-project.org/package=purrr">purrr</a></td>
+<td>1.2.2</td>
 </tr>
 </tbody>
 </table>
@@ -782,6 +909,12 @@ repository. <a href="https://github.com/vheim/vhtoolbox" class="uri">https://git
 <p>Where functions build on published methods
 (e.g. <code>sdafilter_plus()</code> on Freitas et al. 2008), please also
 cite the original publications listed under <a href="#references">References</a>.</p>
+<p>Maps made with <code>plot_track_map()</code> use external data (NOAA
+ETOPO 2022, Marine Regions EEZ boundaries, Natural Earth or GSHHG,
+optionally AWS Terrain Tiles). With <code>cite = TRUE</code> (default)
+the function prints the citations of the data used in each map; please
+cite them too. Land from <code>get_gshhg_land()</code> (GSHHG 2.3.7,
+LGPL-3) should be cited as Wessel &amp; Smith (1996), see <a href="#references">References</a>.</p>
 </div>
 <div id="third-party-code" class="section level2">
 <h2>Third-party code</h2>
@@ -833,6 +966,9 @@ Geodesy</em> 87: 43–55.</li>
 <li>McConnell BJ, Chambers C, Fedak MA (1992). Foraging ecology of
 southern elephant seals in relation to the bathymetry and productivity
 of the Southern Ocean. <em>Antarctic Science</em> 4: 393–398.</li>
+<li>Wessel P, Smith WHF (1996). A global, self-consistent, hierarchical,
+high-resolution shoreline database. <em>Journal of Geophysical
+Research</em> 101(B4): 8741–8743. <a href="doi:10.1029/96JB00104" class="uri">doi:10.1029/96JB00104</a></li>
 </ul>
 </div>
 <div id="authors" class="section level2">

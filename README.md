@@ -51,7 +51,7 @@ flowchart LR
   subgraph L3["`**Functions**`"]
     F1["convert_tz()"]
     F2["coming soon"]
-    F3["get_buffered_bbox()"]
+    F3["get_buffered_bbox()<br/>get_gshhg_land()"]
     F4["summarise_tracks()"]
     F5["make_unique()<br/>check_duplicated_ts()<br/>sdafilter_plus()<br/>sdafilter_ends()<br/>import_sda_data()"]
     F6["add_horiz_bar_labels()"]
@@ -138,6 +138,7 @@ for (f in list.files(fun_dir, pattern = "^Rfun_.*\\.R$", full.names = TRUE)) sou
 | Function | Description | Status |
 |----------|-------------|--------|
 | `get_buffered_bbox()` | Find the bounding box (bbox) around your location data, with an optional buffer | documented |
+| `get_gshhg_land()` | Get high-resolution land polygons (coastline) from GSHHG for a requested map extent (given as a bbox or as positions) | documented |
 
 ### Movement & telemetry 1: Miscellaneous
 
@@ -204,7 +205,7 @@ times; no NA in coordinates or times.
 | `my_color_range()` | Custom colour range from a start to an end colour, optionally through one or two middle colours, e.g. one colour per individual | documented |
 | `plot_track_map()` | Map of movement tracks (paths and locations) with optional bathymetry, topography, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
 
-`plot_track_map()` needs `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), and `my_color_range()` when `col_range` is a set of 2 to 4 colours.
+`plot_track_map()` needs `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), `my_color_range()` when `col_range` is a set of 2 to 4 colours, and `get_gshhg_land()` when `land_source = "gshhg"`.
 
 #### Examples
 
@@ -275,8 +276,10 @@ Where functions build on published methods (e.g. `sdafilter_plus()` on Freitas e
 please also cite the original publications listed under [References](#references).
 
 Maps made with `plot_track_map()` use external data (NOAA ETOPO 2022, Marine Regions EEZ
-boundaries, Natural Earth, optionally AWS Terrain Tiles). With `cite = TRUE` (default) the
-function prints the citations of the data used in each map; please cite them too.
+boundaries, Natural Earth or GSHHG, optionally AWS Terrain Tiles). With `cite = TRUE` (default) the
+function prints the citations of the data used in each map; please cite them too. Land from
+`get_gshhg_land()` (GSHHG 2.3.7, LGPL-3) should be cited as Wessel & Smith (1996), see
+[References](#references).
 
 ## Third-party code
 
@@ -301,6 +304,9 @@ documentation and under [References](#references).
 - McConnell BJ, Chambers C, Fedak MA (1992). Foraging ecology of southern elephant seals in
   relation to the bathymetry and productivity of the Southern Ocean. *Antarctic Science* 4:
   393–398.
+- Wessel P, Smith WHF (1996). A global, self-consistent, hierarchical, high-resolution
+  shoreline database. *Journal of Geophysical Research* 101(B4): 8741–8743.
+  doi:10.1029/96JB00104
 
 ## Author(s)
 
