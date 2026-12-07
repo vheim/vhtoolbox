@@ -56,7 +56,7 @@ flowchart LR
     F5["make_unique()<br/>check_duplicated_ts()<br/>sdafilter_plus()<br/>sdafilter_ends()<br/>import_sda_data()"]
     F6["add_horiz_bar_labels()"]
     F7["my_color_range()"]
-    F8["plot_track_map()"]
+    F8["plot_track_map()<br/>plot_location_map()"]
   end
   subgraph L4["`**Examples**`"]
     E1["coming soon<br/><i>example1(), example2()</i>"]
@@ -65,7 +65,7 @@ flowchart LR
     E4["coming soon"]
     E5["coming soon"]
     E6["Butterfly plot<br/><i>add_horiz_bar_labels()</i>"]
-    E7["Movement track maps<br/><i>my_color_range(), plot_track_map()</i><br/>coming soon"]
+    E7["Movement track maps<br/><i>my_color_range(), plot_track_map(), plot_location_map()</i><br/>coming soon"]
     G6["Example plots<br/><i>gallery/</i>"]
   end
 
@@ -204,15 +204,16 @@ times; no NA in coordinates or times.
 | `add_horiz_bar_labels()` | Add value labels in boxes next to bars on horizontal barplots | documented |
 | `my_color_range()` | Custom colour range from a start to an end colour, optionally through one or two middle colours, e.g. one colour per individual | documented |
 | `plot_track_map()` | Map of movement tracks (paths and locations) with optional bathymetry, topography, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
+| `plot_location_map()` | Map locations coloured by a variable (e.g. depth, temperature, days since tagging, or sex), with optional movement paths, isobaths, elevation lines, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
 
-`plot_track_map()` needs `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), `my_color_range()` when `col_range` is a set of 2 to 4 colours, and `get_gshhg_land()` when `land_source = "gshhg"`.
+`plot_track_map()` and `plot_location_map()` need `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), `my_color_range()` when `col_range` is a set of 2 to 4 colours (in `plot_location_map()` only for a categorical `colour_by`), and `get_gshhg_land()` when `land_source = "gshhg"`.
 
 #### Examples
 
 | Example | Shows | Uses |
 |---------|-------|------|
 | Butterfly plot | Value labels on a horizontal (butterfly) barplot | `add_horiz_bar_labels()` |
-| *Movement track maps (coming soon)* | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()` |
+| *Movement track maps (coming soon)* | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()`, `plot_location_map` |
 
 Example plots: [gallery](gallery/).
 
@@ -255,6 +256,8 @@ add a row to the topic table above and a box to the
 | [raster](https://CRAN.R-project.org/package=raster) (optional) | 3.6.32 |
 | [elevatr](https://CRAN.R-project.org/package=elevatr) (optional, fine topography) | 0.99.1 |
 | [rnaturalearthhires](https://github.com/ropensci/rnaturalearthhires) (optional, offline land) | 1.0.0.9000 |
+| [geomtextpath](https://CRAN.R-project.org/package=geomtextpath) (optional, isobath and elevation line labels) | 0.1.5 |
+| [svglite](https://CRAN.R-project.org/package=svglite) (optional, saving maps as .svg) | 2.1.3 |
 | [dplyr](https://CRAN.R-project.org/package=dplyr) | 1.2.1 |
 | [purrr](https://CRAN.R-project.org/package=purrr) | 1.2.2 |
 
@@ -275,8 +278,8 @@ publications, reports, teaching material), please give credit by citing it:
 Where functions build on published methods (e.g. `sdafilter_plus()` on Freitas et al. 2008),
 please also cite the original publications listed under [References](#references).
 
-Maps made with `plot_track_map()` use external data (NOAA ETOPO 2022, Marine Regions EEZ
-boundaries, Natural Earth or GSHHG, optionally AWS Terrain Tiles). With `cite = TRUE` (default) the
+Maps made with `plot_track_map()` or `plot_location_map()` use external data (NOAA ETOPO 2022,
+Marine Regions EEZ boundaries, Natural Earth or GSHHG, optionally AWS Terrain Tiles). With `cite = TRUE` (default) the
 function prints the citations of the data used in each map; please cite them too. Land from
 `get_gshhg_land()` (GSHHG 2.3.7, LGPL-3) should be cited as Wessel & Smith (1996), see
 [References](#references).
@@ -294,6 +297,19 @@ permission is included.
 
 Algorithms taken from publications (without copying code) are cited in the function
 documentation and under [References](#references).
+
+## Use of AI
+
+All functions in this repository are based on my own code, developed for and used in
+real-world analyses (e.g. satellite and acoustic telemetry of sharks). The aims, the methods
+and the logic of each function are mine.
+
+However, for functions that should be generally applicable, AI tools (Claude by
+Anthropic) were used to guarantee reproducibility and general applicability, i.e. 
+by helping me with adding input checks, clear error messages and documentation, and 
+adding examples based on synthetic data to the function documentation.
+All AI-assisted code was reviewed, tested, and (where I saw potential improvements) 
+edited by me prior to addition to the repository.
 
 ## References
 
