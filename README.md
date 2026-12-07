@@ -212,8 +212,8 @@ times; no NA in coordinates or times.
 
 | Example | Shows | Uses |
 |---------|-------|------|
-| Butterfly plot | Value labels on a horizontal (butterfly) barplot | `add_horiz_bar_labels()` |
-| *Movement track maps (coming soon)* | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()`, `plot_location_map` |
+| [Butterfly plot](gallery/README.md#butterfly-plot-two-panels-reversed-left-axis) | Value labels on a horizontal (butterfly) barplot | `add_horiz_bar_labels()` |
+| [Movement track maps](gallery/README.md#plot_track_map)  | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()`, `plot_location_map()` |
 
 Example plots: [gallery](gallery/).
 
