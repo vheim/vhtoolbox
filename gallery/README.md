@@ -15,7 +15,7 @@ Code: [`coming soon`](code/coming_soon.R)
 
 ### Track map for aquatic species
 
-<img src="img/Plot_track_map.png" width="600" alt="Butterfly plot with value labels" />
+<img src="img/Plot_track_map_example.png" width="600" alt="Multi-ID track map of aquatic species" />
 
 Code: [`coming soon`](code/coming_soon.R)
 
