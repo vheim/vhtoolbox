@@ -57,6 +57,7 @@ flowchart LR
     F6["add_horiz_bar_labels()"]
     F7["my_color_range()"]
     F8["plot_track_map()<br/>plot_location_map()"]
+    F9["movegroup::plotUDmap()<br/><i>in the movegroup package</i>"]
   end
   subgraph L4["`**Examples**`"]
     E1["coming soon<br/><i>example1(), example2()</i>"]
@@ -66,6 +67,7 @@ flowchart LR
     E5["coming soon"]
     E6["Butterfly plot<br/><i>add_horiz_bar_labels()</i>"]
     E7["Movement track maps<br/><i>my_color_range(), plot_track_map(), plot_location_map()</i><br/>coming soon"]
+    E8["Utilization distribution maps<br/><i>movegroup::plotUDmap()</i><br/>coming soon"]
     G6["Example plots<br/><i>gallery/</i>"]
   end
 
@@ -78,6 +80,8 @@ flowchart LR
   T6 --> F6 --> E6
   T6 --> F7 & F8
   F7 & F8 --> E7
+  T6 -.-> F9
+  F9 -.-> E8
   T6 ---> G6
 
   %% One example box per topic: replace "coming soon" with the example name(s),
@@ -89,20 +93,23 @@ flowchart LR
   classDef repo     fill:#E0E0E0,stroke:#616161,color:#000;
   classDef topic    fill:#D9EAD3,stroke:#38761D,color:#000;
   classDef func     fill:#DCE8F7,stroke:#1F5FAD,color:#000;
+  classDef external fill:#DCE8F7,stroke:#1F5FAD,stroke-width:2px,stroke-dasharray:6 3,color:#000;
   classDef example  fill:#FFF4D6,stroke:#B8860B,color:#000;
   classDef gallery  fill:#F3E5F5,stroke:#7B1FA2,color:#000;
   classDef level    fill:none,stroke:#BDBDBD,stroke-dasharray:4 4,color:#BDBDBD;
   class R repo;
   class T1,T2,T3,T4,T5,T6 topic;
   class F1,F2,F3,F4,F5,F6,F7,F8 func;
-  class E1,E2,E3,E4,E5,E6,E7 example;
+  class F9 external;
+  class E1,E2,E3,E4,E5,E6,E7,E8 example;
   class G6 gallery;
   class L1,L2,L3,L4 level;
   linkStyle default stroke:#BDBDBD,stroke-width:2.0px;
 ```
 
-Grey = repository · green = topics · blue = functions · gold = examples
-(functions used by each example in *italics*) · magenta = gallery
+Grey = repository · green = topics · blue = functions · blue dashed = function from another
+package (link in the table) · gold = examples (functions used by each example in *italics*) ·
+magenta = gallery
 
 Descriptions, documentation status, examples and background for each function are in the
 [topic sections below](#functions-and-examples-to-be-continued).
@@ -205,8 +212,12 @@ times; no NA in coordinates or times.
 | `my_color_range()` | Custom colour range from a start to an end colour, optionally through one or two middle colours, e.g. one colour per individual | documented |
 | `plot_track_map()` | Map of movement tracks (paths and locations) with optional bathymetry, topography, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
 | `plot_location_map()` | Map locations coloured by a variable (e.g. depth, temperature, days since tagging, or sex), with optional movement paths, isobaths, elevation lines, landmass, EEZ boundaries, scale bar, and north arrow; downloads the map layers and lists their citations | documented |
+| [`movegroup::plotUDmap()`](https://github.com/SimonDedman/movegroup/blob/main/R/plotUDmap.R) | Map a group-level utilization distribution (UD) from [movegroup](https://github.com/SimonDedman/movegroup): core and general UD contours or the full UD surface, with optional bathymetry, topography, land, state borders, EEZ boundaries, receivers, positions and centre of activity; downloads the map layers and lists their citations | documented, **part of the movegroup package** (not in this repo) |
 
 `plot_track_map()` and `plot_location_map()` need `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), `my_color_range()` when `col_range` is a set of 2 to 4 colours (in `plot_location_map()` only for a categorical `colour_by`), and `get_gshhg_land()` when `land_source = "gshhg"`.
+
+I wrote `plotUDmap()` for the [movegroup](https://github.com/SimonDedman/movegroup) package, so the 
+function lives within the `movegroup` package and not in vhtoolbox. Install movegroup from GitHub (the CRAN version does not contain it yet):
 
 #### Examples
 
@@ -260,7 +271,7 @@ add a row to the topic table above and a box to the
 | [svglite](https://CRAN.R-project.org/package=svglite) (optional, saving maps as .svg) | 2.1.3 |
 | [dplyr](https://CRAN.R-project.org/package=dplyr) | 1.2.1 |
 | [purrr](https://CRAN.R-project.org/package=purrr) | 1.2.2 |
-
+| [movegroup](https://github.com/SimonDedman/movegroup) (optional, `plotUDmap()`) | development version |
 ## Licence
 
 [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0) (GPL-3), see
