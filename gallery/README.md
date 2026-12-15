@@ -26,3 +26,12 @@ Code: [`coming soon`](code/coming_soon.R)
 <img src="img/Plot_location_map_with_depth.png" width="600" alt="Location map coloured by water depth" />
 
 Code: [`coming soon`](code/coming_soon.R)
+
+## `movegroup::plotUDmap()`
+
+### Map visualising dBBMM/dBGB-derived utilization distribution (UD) rasters for a group of animals
+#### This function was written for the package `movegroup` by Dedman et al. (2026). Please see [movegroup](https://github.com/SimonDedman/movegroup)
+
+<img src="img/Plot_UD_map_example.png" width="600" alt="UD map with bathymetry raster" />
+
+Code: [`coming soon`](code/coming_soon.R)
