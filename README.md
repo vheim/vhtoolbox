@@ -217,7 +217,8 @@ times; no NA in coordinates or times.
 `plot_track_map()` and `plot_location_map()` need `get_buffered_bbox()` (see [General spatial calculations](#general-spatial-calculations)), `my_color_range()` when `col_range` is a set of 2 to 4 colours (in `plot_location_map()` only for a categorical `colour_by`), and `get_gshhg_land()` when `land_source = "gshhg"`.
 
 I wrote `plotUDmap()` for the [movegroup](https://github.com/SimonDedman/movegroup) package, so the 
-function lives within the `movegroup` package and not in vhtoolbox. Install movegroup from GitHub (the CRAN version does not contain it yet):
+function lives within the `movegroup` package and not in vhtoolbox. 
+Install movegroup from Github or CRAN as described [here](https://github.com/SimonDedman/movegroup).
 
 #### Examples
 
@@ -225,6 +226,7 @@ function lives within the `movegroup` package and not in vhtoolbox. Install move
 |---------|-------|------|
 | [Butterfly plot](gallery/README.md#butterfly-plot-two-panels-reversed-left-axis) | Value labels on a horizontal (butterfly) barplot | `add_horiz_bar_labels()` |
 | [Movement track maps](gallery/README.md#plot_track_map)  | Track maps with bathymetry, landmasses, and EEZ boundaries | `my_color_range()`, `plot_track_map()`, `plot_location_map()` |
+| [Utilization distribution (UD) maps](gallery/README.md#movegroupplotudmap)  | UD map with bathymetry, landmasses, EEZ boundaries, scalebar, and north arrow | `movegroup::plotUDmap()` |
 
 Example plots: [gallery](gallery/).
 
